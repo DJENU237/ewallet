@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Bienvenue, {% if profile %}{{ profile.full_name }}{% else %}{{ user.username }}{% endif %}</h1>
+    {% if profile %}
+        <p><strong>Rôle :</strong> {{ profile.get_role_display }}</p>
+        <p><strong>Statut :</strong> {{ profile.get_status_display }}</p>
+    {% endif %}
+    <p>Les portefeuilles (XAF, USD, EUR) seront ajoutés au Sprint 2.</p>
+</section>
+{% endblock %}

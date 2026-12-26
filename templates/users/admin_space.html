@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Espace Admin{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Utilisateurs enregistrés</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Nom d'utilisateur</th>
+                <th>Nom complet</th>
+                <th>Rôle</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in profiles %}
+            <tr>
+                <td>{{ p.user.username }}</td>
+                <td>{{ p.full_name }}</td>
+                <td>{{ p.get_role_display }}</td>
+                <td>{{ p.get_status_display }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
