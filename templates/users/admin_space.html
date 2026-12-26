@@ -10,6 +10,7 @@
                 <th>Nom complet</th>
                 <th>Rôle</th>
                 <th>Statut</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -19,6 +20,18 @@
                 <td>{{ p.full_name }}</td>
                 <td>{{ p.get_role_display }}</td>
                 <td>{{ p.get_status_display }}</td>
+                <td>
+                    {% if p.user != request.user and not p.user.is_superuser %}
+                    <form method="post" action="{% url 'users:toggle_status' p.id %}">
+                        {% csrf_token %}
+                        <button type="submit">
+                            {% if p.status == "ACTIVE" %}Suspendre{% else %}Réactiver{% endif %}
+                        </button>
+                    </form>
+                    {% else %}
+                    —
+                    {% endif %}
+                </td>
             </tr>
             {% endfor %}
         </tbody>

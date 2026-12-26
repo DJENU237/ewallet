@@ -48,3 +48,11 @@ def has_role(user, allowed_roles):
     return True
   profile = get_user_profile(user)
   return profile is not None and profile.role in allowed_roles
+
+def toggle_user_status(profile):
+    if profile.status == UserProfile.Status.ACTIVE:
+        profile.status = UserProfile.Status.SUSPENDED
+    else:
+        profile.status = UserProfile.Status.ACTIVE
+    profile.save(update_fields=["status"])
+    return profile

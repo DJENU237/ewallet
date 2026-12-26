@@ -1,13 +1,12 @@
 from django.contrib import messages
 from django.contrib.auth import login, logout
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .forms import LoginForm, RegisterForm
 from .models import UserProfile
 from .permissions import active_account_required, role_required
-from .services import get_user_profile
-
+from .services import get_user_profile, toggle_user_status
 
 def register_view(request):
   if request.user.is_authenticated:
@@ -48,3 +47,15 @@ def dashboard_view(request):
 def admin_space_view(request):
   profiles = UserProfile.objects.select_related("user").order_by("-created_at")
   return render(request, "users/admin_space.html", {"profiles": profiles})
+
+@require_POST
+@role_required(UserProfile.Role.ADMIN)
+def toggle_user_status_view(request, profile_id):
+    profile = get_object_or_404(UserProfile.objects.select_related("user"), pk=profile_id)
+    if profile.user == request.user or profile.user.is_superuser:
+        messages.error(request, "Impossible de suspendre ce compte administrateur.")
+        return redirect("users:admin_space")
+    updated = toggle_user_status(profile)
+    action = "suspendu" if updated.status == UserProfile.Status.SUSPENDED else "réactivé"
+    messages.success(request, f"Le compte {updated.user.username} a été {action}.")
+    return redirect("users:admin_space")

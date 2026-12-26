@@ -10,4 +10,9 @@ urlpatterns = [
     path("logout/", views.logout_view, name="logout"),
     path("dashboard/", views.dashboard_view, name="dashboard"),
     path("admin-space/", views.admin_space_view, name="admin_space"),
+    path(
+        "admin-space/<int:profile_id>/toggle-status/",
+        views.toggle_user_status_view,
+        name="toggle_status",
+    ),
 ]
