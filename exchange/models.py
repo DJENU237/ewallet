@@ -20,5 +20,8 @@ class ExchangeRate(models.Model):
     def __str__(self):
         return f"1 {self.from_currency.code} = {self.rate} {self.to_currency.code}"
 
+    def convert(self, amount):
+        return amount * self.rate   
+
     class Meta:
         unique_together = ('from_currency', 'to_currency')
