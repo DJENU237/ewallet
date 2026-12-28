@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Banque - Convertisseur</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+  body {
+    background: radial-gradient(circle at top, #0e3b2e 0%, #04120d 60%, #000 100%);
+    min-height: 100vh;
+    color: white;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 30px;
+  }
+  .logo { font-weight: 800; font-size: 20px; letter-spacing: 1px; }
+  .logo span { color: #d4af37; }
+  .badge { border: 1px solid #d4af37; color: #d4af37; padding: 6px 12px; border-radius: 20px; font-size: 12px; }
+
+  .container { max-width: 520px; margin: 20px auto; padding: 0 20px; text-align: center; }
+  .subtitle { color: #d4af37; font-size: 13px; letter-spacing: 3px; margin-bottom: 8px; }
+  h1 { font-size: 32px; line-height: 1.1; margin-bottom: 10px; }
+  h1 span { color: #d4af37; }
+  .desc { color: #aaa; font-size: 14px; margin-bottom: 25px; }
+
+  .card {
+    background: linear-gradient(135deg, #132e25, #0a1f18);
+    border: 1px solid rgba(212,175,55,0.35);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    text-align: left;
+  }
+  label { font-size: 12px; color: #bbb; letter-spacing: 1px; }
+  input, select {
+    width: 100%; padding: 14px; margin: 6px 0 16px 0;
+    background: #04120d; border: 1px solid #2a4a3d; border-radius: 12px;
+    color: white; font-size: 16px; outline: none;
+  }
+  input:focus, select:focus { border-color: #d4af37; }
+  .row { display: flex; gap: 12px; }
+  .row div { flex: 1; }
+  .swap { text-align: center; color: #d4af37; font-size: 22px; margin: -6px 0 8px 0; }
+  button {
+    width: 100%; padding: 15px; margin-top: 5px;
+    background: linear-gradient(90deg, #d4af37, #f5d76e);
+    color: #04120d; border: none; border-radius: 12px;
+    font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .result {
+    margin-top: 20px; background: #d4af37; color: #04120d;
+    padding: 16px; border-radius: 12px; text-align: center;
+    font-size: 22px; font-weight: 800;
+  }
+  .rates { display: flex; justify-content: space-between; margin-top: 20px; font-size: 12px; color: #999; }
+  .rates b { color: #d4af37; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">💰 CFA<span>BANK</span></div>
+  <div class="badge">● EN DIRECT</div>
+</header>
+
+<div class="container">
+  <div class="subtitle">CONVERTISSEUR DE DEVISES</div>
+  <h1>Convertis ton argent<br><span>comme une banque.</span></h1>
+  <p class="desc">Taux fixes • EUR • USD • XAF • Sans frais</p>
+
+  <div class="card">
+    <form method="get">
+      <label>MONTANT</label>
+      <input type="number" name="amount" placeholder="100" value="{{ amount|default:'' }}" required>
+
+      <div class="row">
+        <div>
+          <label>DE</label>
+          <select name="from_currency">
+            <option value="USD" {% if from_currency == "USD" %}selected{% endif %}>🇺🇸 USD - Dollar</option>
+            <option value="EUR" {% if from_currency == "EUR" %}selected{% endif %}>🇪🇺 EUR - Euro</option>
+            <option value="XAF" {% if from_currency == "XAF" %}selected{% endif %}>🇨🇲 XAF - Franc CFA</option>
+          </select>
+        </div>
+        <div>
+          <label>VERS</label>
+          <select name="to_currency">
+            <option value="XAF" {% if to_currency == "XAF" %}selected{% endif %}>🇨🇲 XAF - Franc CFA</option>
+            <option value="USD" {% if to_currency == "USD" %}selected{% endif %}>🇺🇸 USD - Dollar</option>
+            <option value="EUR" {% if to_currency == "EUR" %}selected{% endif %}>🇪🇺 EUR - Euro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="swap">⇅</div>
+      <button type="submit">Convertir maintenant →</button>
+    </form>
+
+    {% if result %}
+      <div class="result">{{ amount }} {{ from_currency }} = {{ result }} {{ to_currency }}</div>
+    {% endif %}
+  </div>
+
+  <div class="rates">
+    <span>1 EUR = <b>655.957 XAF</b></span>
+    <span>1 USD = <b>580 XAF</b></span>
+    <span>1 USD = <b>0.86 EUR</b></span>
+  </div>
+</div>
+
+</body>
+</html>
