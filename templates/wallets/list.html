@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Mes portefeuilles{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Mes portefeuilles</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Devise</th>
+                <th>Nom</th>
+                <th>Solde disponible</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.currency.code }}</td>
+                <td>{{ item.currency.name }}</td>
+                <td>{{ item.display_balance }} {{ item.currency.code }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">Aucun portefeuille disponible.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

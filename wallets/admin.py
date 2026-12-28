@@ -1,3 +1,10 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Wallet
+
+
+@admin.register(Wallet)
+class WalletAdmin(admin.ModelAdmin):
+    list_display = ("user", "currency", "balance", "updated_at")
+    list_filter = ("currency",)
+    search_fields = ("user__username",)

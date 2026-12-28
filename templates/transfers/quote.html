@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Transfert P2P{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Effectuer un transfert P2P</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" name="action" value="quote">Prévisualiser le devis</button>
+        {% if quote %}
+        <button type="submit" name="action" value="confirm">Confirmer le transfert</button>
+        {% endif %}
+    </form>
+
+    {% if quote %}
+    <div style="margin-top: 20px;">
+        <h2>Devis détaillé</h2>
+        <ul>
+            <li>Montant envoyé : {{ quote.amount_to_send }} {{ quote.from_currency.code }}</li>
+            <li>Montant converti reçu : {{ quote.converted_amount }} {{ quote.to_currency.code }}</li>
+            <li>Taux appliqué : {{ quote.rate_used }}</li>
+            <li>Frais proportionnels : {{ quote.proportional_fee }} {{ quote.from_currency.code }}</li>
+            <li>Frais fixes : {{ quote.fixed_fee }} {{ quote.from_currency.code }}</li>
+            <li>Taxe : {{ quote.tax_amount }} {{ quote.from_currency.code }}</li>
+            <li><strong>Débit total : {{ quote.total_debit }} {{ quote.from_currency.code }}</strong></li>
+        </ul>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
