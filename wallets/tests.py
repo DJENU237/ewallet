@@ -1,6 +1,5 @@
 from decimal import Decimal
 
-from django.contrib.auth.models import User
 from django.db import IntegrityError
 from django.test import TestCase
 from django.urls import reverse
@@ -10,8 +9,7 @@ from users.models import UserProfile
 from users.services import create_user_with_profile
 
 from .models import Wallet
-from .services import WalletError, create_default_wallets, credit, debit
-
+from .services import WalletError, credit, debit
 
 class WalletsSprint2Tests(TestCase):
     def setUp(self):

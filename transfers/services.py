@@ -36,7 +36,7 @@ def _parse_amount(raw_amount):
     try:
         amount = raw_amount if isinstance(raw_amount, Decimal) else Decimal(str(raw_amount))
     except (InvalidOperation, ValueError, TypeError):
-        raise TransferError("Le montant doit être numérique.")
+        raise TransferError("Le montant doit être numérique.") from None
     if not amount.is_finite() or amount <= 0:
         raise TransferError("Le montant doit être strictement positif.")
     return amount
@@ -56,7 +56,7 @@ def _compute_breakdown(sender, receiver, raw_amount, from_code, to_code):
         to_currency = get_active_currency(to_code)
         converted_amount, rate = convert_amount(amount, from_currency.code, to_currency.code)
     except ExchangeError as exc:
-        raise TransferError(str(exc))
+        raise TransferError(str(exc)) from exc
 
     config = get_financial_config()
     proportional_raw = amount * config.fee_percent / HUNDRED
@@ -67,7 +67,7 @@ def _compute_breakdown(sender, receiver, raw_amount, from_code, to_code):
         try:
             fixed_raw, _ = convert_amount(config.fixed_fee_xaf, "XAF", from_currency.code)
         except ExchangeError as exc:
-            raise TransferError(str(exc))
+            raise TransferError(str(exc)) from exc
 
     total_fees_raw = proportional_raw + fixed_raw
     tax_raw = total_fees_raw * config.tax_percent / HUNDRED
@@ -116,7 +116,7 @@ def execute_transfer(sender, receiver, raw_amount, from_code, to_code):
         debit(sender_wallet, data["total_debit"])
         credit(receiver_wallet, data["converted_amount"])
     except WalletError as exc:
-        raise TransferError(str(exc))
+        raise TransferError(str(exc)) from exc
 
     return Transaction.objects.create(
         sender=sender,

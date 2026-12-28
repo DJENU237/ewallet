@@ -25,4 +25,10 @@ class TransferForm(forms.Form):
         try:
             return User.objects.get(username=username)
         except User.DoesNotExist:
-            raise forms.ValidationError("Utilisateur destinataire introuvable.")
+            raise forms.ValidationError("Utilisateur destinataire introuvable.") from None
+
+    def clean_amount(self):
+        amount = self.cleaned_data.get("amount")
+        if amount is None or amount <= 0:
+            raise forms.ValidationError("Le montant doit être strictement positif.")
+        return amount
