@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}ICT201 Wallet{% endblock %}</title>
+</head>
+<body>
+<header>
+<h1>ICT201 Wallet</h1>
+<nav>
+{% if user.is_authenticated %}
+<span>Bonjour {{ user.username }}</span>
+<a href="{% url 'dashboard' %}">Tableau de bord</a>
+<a href="{% url 'logout' %}">Deconnexion</a>
+{% else %}
+<a href="{% url 'login' %}">Connexion</a>
+<a href="{% url 'register' %}">Inscription</a>
+{% endif %}
+</nav>
+</header>
+{% if messages %}
+{% for message in messages %}
+<p>{{ message }}</p>
+{% endfor %}
+{% endif %}
+<main>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>
+
