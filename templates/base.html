@@ -3,6 +3,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Portefeuille Multi-Devises ICT201{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
@@ -14,8 +15,10 @@
                 <a href="{% url 'users:dashboard' %}">Tableau de bord</a>
                 <a href="{% url 'wallets:list' %}">Portefeuilles</a>
                 <a href="{% url 'transfers:quote' %}">Transferts</a>
+                <a href="{% url 'payments:pay' %}">Payer</a>
+                <a href="{% url 'reports:history' %}">Historique</a>
                 {% if user.is_superuser or user.profile.role == 'ADMIN' %}
-                    <a href="{% url 'users:admin_space' %}">Espace Admin</a>
+                    <a href="{% url 'users:admin_space' %}">Admin</a>
                 {% endif %}
                 <form action="{% url 'users:logout' %}" method="post" class="inline-form">
                     {% csrf_token %}

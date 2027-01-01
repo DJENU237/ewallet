@@ -2,11 +2,33 @@
 {% block title %}Tableau de bord{% endblock %}
 {% block content %}
 <section class="card">
-    <h1>Bienvenue, {% if profile %}{{ profile.full_name }}{% else %}{{ user.username }}{% endif %}</h1>
-    {% if profile %}
-        <p><strong>Rôle :</strong> {{ profile.get_role_display }}</p>
-        <p><strong>Statut :</strong> {{ profile.get_status_display }}</p>
-    {% endif %}
-    <p>Les portefeuilles (XAF, USD, EUR) seront ajoutés au Sprint 2.</p>
+    <h1>Bonjour {{ profile.full_name|default:user.username }}</h1>
+    <p class="subtitle">
+        Rôle : <strong>{{ profile.get_role_display|default:"Administrateur" }}</strong>
+        · Statut : <strong>{{ profile.get_status_display|default:"Actif" }}</strong>
+        · Opérations enregistrées : <strong>{{ recent_count }}</strong>
+    </p>
+
+    <div class="kpi-grid">
+        {% for item in wallets %}
+        <div class="kpi-card">
+            <span>{{ item.currency.name }}</span>
+            <strong>{{ item.display_balance }} {{ item.currency.code }}</strong>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="actions-grid">
+        <a href="{% url 'wallets:list' %}" class="btn">Mes portefeuilles</a>
+        <a href="{% url 'transfers:quote' %}" class="btn">Transfert P2P</a>
+        <a href="{% url 'payments:pay' %}" class="btn btn-primary">Payer un commerçant</a>
+        <a href="{% url 'reports:history' %}" class="btn">Historique &amp; rapports</a>
+        {% if user.is_superuser or profile.role == "ADMIN" %}
+        <a href="{% url 'users:admin_space' %}" class="btn">Espace Admin</a>
+        {% endif %}
+        {% if user.is_staff or user.is_superuser %}
+        <a href="/admin/" class="btn">Django Admin</a>
+        {% endif %}
+    </div>
 </section>
 {% endblock %}

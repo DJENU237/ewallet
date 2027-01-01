@@ -7,6 +7,8 @@ from .forms import LoginForm, RegisterForm
 from .models import UserProfile
 from .permissions import active_account_required, role_required
 from .services import get_user_profile, toggle_user_status
+from reports.services import get_transaction_history
+from wallets.services import create_default_wallets, get_formatted_wallets
 
 def register_view(request):
   if request.user.is_authenticated:
@@ -39,9 +41,19 @@ def logout_view(request):
 
 @active_account_required
 def dashboard_view(request):
-  profile = get_user_profile(request.user)
-  return render(request, "users/dashboard.html", {"profile": profile})
-
+    profile = get_user_profile(request.user)
+    create_default_wallets(request.user)
+    wallets = get_formatted_wallets(request.user)
+    recent_count = get_transaction_history(request.user).count()
+    return render(
+        request,
+        "users/dashboard.html",
+        {
+            "profile": profile,
+            "wallets": wallets,
+            "recent_count": recent_count,
+        },
+    )
 
 @role_required(UserProfile.Role.ADMIN)
 def admin_space_view(request):

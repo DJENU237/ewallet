@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Paiement commerçant{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Payer un commerçant</h1>
+    <form method="post" novalidate class="app-form">
+        {% csrf_token %}
+        {% if form.errors %}
+        <div class="alert alert-error">
+            <strong>Veuillez corriger les erreurs ci-dessous :</strong>
+            <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li><strong>{{ field.label }} :</strong> {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button type="submit" name="action" value="preview" class="btn">Prévisualiser</button>
+            {% if quote %}
+            <button type="submit" name="action" value="confirm" class="btn btn-primary">Confirmer le paiement</button>
+            {% endif %}
+        </div>
+    </form>
+
+    {% if quote %}
+    <div class="quote-box">
+        <h2>Récapitulatif du paiement</h2>
+        <ul>
+            <li>Commerçant : <strong>{{ quote.merchant.profile.full_name }}</strong></li>
+            <li>Montant converti brut : {{ quote.converted_amount }} {{ quote.to_currency.code }}</li>
+            <li>Commission commerçant ({{ quote.commission_percent }} %) : {{ quote.merchant_commission }} {{ quote.to_currency.code }}</li>
+            <li>Net crédité au commerçant : <strong>{{ quote.merchant_net_amount }} {{ quote.to_currency.code }}</strong></li>
+            <li>Frais client (proportionnels + fixes) : {{ quote.proportional_fee }} + {{ quote.fixed_fee }} {{ quote.from_currency.code }}</li>
+            <li>Taxe : {{ quote.tax_amount }} {{ quote.from_currency.code }}</li>
+            <li><strong>Débit total client : {{ quote.total_debit }} {{ quote.from_currency.code }}</strong></li>
+        </ul>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

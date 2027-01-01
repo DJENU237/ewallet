@@ -9,4 +9,6 @@ urlpatterns = [
     path("wallets/", include("wallets.urls")),
     path("exchange/", include("exchange.urls")),
     path("transfers/", include("transfers.urls")),
+    path("payments/", include("payments.urls")),
+    path("reports/", include("reports.urls")),
 ]
